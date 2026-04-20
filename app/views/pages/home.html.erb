@@ -1,0 +1,129 @@
+<!-- HERO SECTION -->
+<section class="min-h-screen flex flex-col justify-center items-center text-center bg-gray-950 text-white px-6" data-aos="fade-up" data-aos-delay="100">
+  <h1 class="text-4xl md:text-6xl font-bold mb-6 leading-tight">
+    I Build Scalable Web Applications That Drive Business Growth
+  </h1>
+
+  <p class="text-lg md:text-xl text-gray-300 max-w-2xl mb-8">
+    Ruby on Rails Developer specializing in marketplaces, AI-powered tools, 
+    and high-performance business systems for startups and growing companies.
+  </p>
+
+  <div class="flex flex-wrap gap-4 justify-center">
+    <%= link_to "View My Projects", projects_path, class: "bg-white text-black px-6 py-3 rounded-lg font-semibold hover:scale-105 transition" %>
+    <%= link_to "Hire Me", contact_path, class: "border border-white px-6 py-3 rounded-lg hover:bg-white hover:text-black transition" %>
+  </div>
+</section>
+
+
+<!-- SERVICES SECTION -->
+<section id="services" class="py-20 bg-gray-900 text-white px-6" data-aos="fade-up" data-aos-delay="200">
+  <div class="max-w-6xl mx-auto text-center mb-12">
+    <h2 class="text-3xl md:text-4xl font-bold">What I Build</h2>
+  </div>
+
+  <div class="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+    <div class="bg-gray-800 p-6 rounded-xl">
+     <i class="fas fa-shopping-cart text-4xl mb-4 text-[#FACC15]"></i>
+      <h3 class="text-xl font-semibold mb-4">Marketplace Platforms</h3>
+      <p class="text-gray-400">
+        Multi-vendor systems with payments, dashboards, commissions, 
+        messaging, and full admin control.
+      </p>
+    </div>
+
+    <div class="bg-gray-800 p-6 rounded-xl">
+     <i class="fas fa-robot text-4xl mb-4 text-[#FACC15]"></i>
+      <h3 class="text-xl font-semibold mb-4">AI-Powered Applications</h3>
+      <p class="text-gray-400">
+        AI chatbots, automation tools, and intelligent systems 
+        built to improve customer experience and efficiency.
+      </p>
+    </div>
+
+    <div class="bg-gray-800 p-6 rounded-xl">
+    <i class="fas fa-chart-line text-4xl mb-4 text-[#FACC15]"></i>
+      <h3 class="text-xl font-semibold mb-4">Custom Business Systems</h3>
+      <p class="text-gray-400">
+        Task managers, dashboards, internal tools, and scalable 
+        web apps tailored to your operations.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURED PROJECTS -->
+<section id="projects" class="py-20 bg-gray-950 text-white px-6">
+  <div class="max-w-6xl mx-auto text-center mb-12">
+    <h2 class="text-3xl md:text-4xl font-bold">Featured Projects</h2>
+  </div>
+
+  <div class="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+    <% @projects.limit(3).each do |project| %>
+      <div class="bg-gray-800 rounded-xl hover:scale-105 transition overflow-hidden shadow-lg" data-aos="zoom-in">
+        
+        <!-- Project Image -->
+
+        
+        <% if project.screenshot_link.present? %>
+          <%= image_tag project.screenshot_link, class: "w-full h-48 object-cover" %>
+        <% else %>
+          <div class="w-full h-48 bg-gray-700 flex items-center justify-center text-gray-400">
+            No Image
+          </div>
+        <% end %>
+
+        <!-- Project Info -->
+        <div class="p-6">
+          <h3 class="text-xl font-semibold mb-3"><%= project.title %></h3>
+          <p class="text-gray-400 mb-4"><%= truncate(project.description, length: 120) %></p>
+
+          <div class="flex gap-4">
+            <% if project.live_link.present? %>
+              <a href="<%= project.live_link %>" target="_blank" class="text-white underline hover:text-[#FACC15] transition">Live</a>
+            <% end %>
+
+            <% if project.github_url.present? %>
+              <a href="<%= project.github_url %>" target="_blank" class="text-gray-400 underline hover:text-[#FACC15] transition">Code</a>
+            <% end %>
+          </div>
+        </div>
+
+      </div>
+    <% end %>
+  </div>
+</section>
+
+
+
+
+<!-- WHY WORK WITH ME -->
+<section class="py-20 bg-gray-900 text-white px-6">
+  <div class="max-w-4xl mx-auto text-center">
+    <h2 class="text-3xl md:text-4xl font-bold mb-8">Why Work With Me?</h2>
+
+    <p class="text-gray-400 mb-4">
+      I don’t just build websites — I build systems that solve real business problems.
+    </p>
+
+    <p class="text-gray-400 mb-4">
+      Whether you're a Nigerian startup integrating Paystack 
+      or an international founder building the next SaaS platform, 
+      I focus on performance, scalability, and clean architecture.
+    </p>
+
+    <p class="text-gray-400">
+      Clear communication. Clean code. Reliable delivery.
+    </p>
+  </div>
+</section>
+
+
+<!-- FINAL CTA -->
+<section class="py-20 bg-black text-white text-center px-6">
+  <h2 class="text-3xl md:text-4xl font-bold mb-6">
+    Let’s Build Something Powerful
+  </h2>
+
+  <%= link_to "Start a Project", contact_path, class: "bg-white text-black px-8 py-4 rounded-lg font-semibold hover:scale-105 transition" %>
+</section>

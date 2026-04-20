@@ -1,0 +1,67 @@
+<section class="min-h-screen bg-gray-950 text-white py-24 px-6">
+  <div class="max-w-6xl mx-auto">
+    <div class="text-center mb-14">
+      <p class="text-sm uppercase tracking-[0.2em] text-gray-400 mb-3">Portfolio</p>
+      <h1 class="text-4xl md:text-5xl font-bold">Selected Work</h1>
+      <p class="text-gray-400 mt-4 max-w-2xl mx-auto">
+        A selection of Ruby on Rails projects I’ve built, including internal tools,
+        AI-powered applications, and marketplace systems.
+      </p>
+    </div>
+
+    <% if @projects.present? %>
+      <div class="grid md:grid-cols-2 gap-10">
+        <% @projects.each do |project| %>
+          <div class="group relative bg-gray-900 rounded-2xl border border-gray-800 hover:border-gray-500 transition duration-300 overflow-hidden shadow-lg">
+            
+            <%= link_to project_path(project), class: "block" do %>
+              <% if project.screenshot_link.present? %>
+                <%= image_tag project.screenshot_link, class: "w-full h-56 object-cover group-hover:scale-[1.02] transition duration-300" %>
+              <% else %>
+                <div class="w-full h-56 bg-gray-800 flex items-center justify-center text-gray-500">
+                  No Preview Available
+                </div>
+              <% end %>
+
+              <div class="p-8">
+                <div class="flex items-center justify-between gap-4 mb-4">
+                  <h2 class="text-2xl font-semibold group-hover:text-gray-200 transition">
+                    <%= project.title %>
+                  </h2>
+                  <span class="text-sm text-gray-500 group-hover:text-white transition">
+                    View →
+                  </span>
+                </div>
+
+                <p class="text-gray-400 leading-7 mb-6">
+                  <%= truncate(project.description, length: 180) %>
+                </p>
+              </div>
+            <% end %>
+
+            <div class="px-8 pb-8 flex gap-6">
+              <% if project.live_link.present? %>
+                <a href="<%= project.live_link %>" target="_blank"
+                  class="text-white underline hover:text-gray-300 transition">
+                  Live Site
+                </a>
+              <% end %>
+
+              <% if project.github_url.present? %>
+                <a href="<%= project.github_url %>" target="_blank"
+                  class="text-gray-400 underline hover:text-white transition">
+                  Source Code
+                </a>
+              <% end %>
+
+              <%= link_to "Details", project_path(project),
+                  class: "text-gray-400 underline hover:text-white transition" %>
+            </div>
+          </div>
+        <% end %>
+      </div>
+    <% else %>
+      <p class="text-center text-gray-400">No projects added yet.</p>
+    <% end %>
+  </div>
+</section>

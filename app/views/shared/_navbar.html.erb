@@ -1,0 +1,75 @@
+<!-- app/views/shared/_navbar.html.erb -->
+<nav class="bg-[#1F2937] text-white shadow-md fixed w-full z-50" data-aos="fade-down">
+  <div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
+    <!-- Logo / Name -->
+    <%= link_to root_path, class: "text-2xl font-bold text-[#FACC15] flex items-center gap-2" do %>
+      <i class="fas fa-laptop-code"></i> YUSUF ABDULHADI ADAVIZE
+    <% end %>
+
+    <!-- Desktop Links -->
+    <ul class="hidden md:flex gap-8">
+      <li class="relative group">
+        <%= link_to root_path, class: "flex items-center gap-1 hover:text-[#FACC15] transition" do %>
+          <i class="fas fa-home"></i> Home
+        <% end %>
+        <span class="absolute left-0 -bottom-1 w-0 h-0.5 bg-[#FACC15] transition-all group-hover:w-full"></span>
+      </li>
+
+      <li class="relative group">
+        <%= link_to projects_path, class: "flex items-center gap-1 hover:text-[#FACC15] transition" do %>
+          <i class="fas fa-folder-open"></i> Projects
+        <% end %>
+        <span class="absolute left-0 -bottom-1 w-0 h-0.5 bg-[#FACC15] transition-all group-hover:w-full"></span>
+      </li>
+
+      <li class="relative group">
+        <%= link_to "#services", class: "flex items-center gap-1 hover:text-[#FACC15] transition" do %>
+          <i class="fas fa-cogs"></i> Services
+        <% end %>
+        <span class="absolute left-0 -bottom-1 w-0 h-0.5 bg-[#FACC15] transition-all group-hover:w-full"></span>
+      </li>
+
+      <li class="relative group">
+        <%= link_to contact_path, class: "flex items-center gap-1 hover:text-[#FACC15] transition" do %>
+          <i class="fas fa-envelope"></i> Contact
+        <% end %>
+        <span class="absolute left-0 -bottom-1 w-0 h-0.5 bg-[#FACC15] transition-all group-hover:w-full"></span>
+      </li>
+    </ul>
+
+    <!-- Mobile menu button -->
+    <div class="md:hidden">
+      <button id="mobile-menu-toggle" class="focus:outline-none">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile Menu -->
+  <div id="mobile-menu" class="hidden bg-[#1F2937] text-white px-6 py-4">
+    <ul class="flex flex-col gap-4">
+      <li>
+        <%= link_to root_path, class: "flex items-center gap-2 hover:text-[#FACC15] transition" do %>
+          <i class="fas fa-home"></i> Home
+        <% end %>
+      </li>
+      <li>
+        <%= link_to projects_path, class: "flex items-center gap-2 hover:text-[#FACC15] transition" do %>
+          <i class="fas fa-folder-open"></i> Projects
+        <% end %>
+      </li>
+      <li>
+        <%= link_to "#services", class: "flex items-center gap-2 hover:text-[#FACC15] transition" do %>
+          <i class="fas fa-cogs"></i> Services
+        <% end %>
+      </li>
+      <li>
+        <%= link_to contact_path, class: "flex items-center gap-2 hover:text-[#FACC15] transition" do %>
+          <i class="fas fa-envelope"></i> Contact
+        <% end %>
+      </li>
+    </ul>
+  </div>
+</nav>

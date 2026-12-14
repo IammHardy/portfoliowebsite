@@ -1,33 +1,36 @@
-Project.destroy_all
-
-Project.create!([
+# Portfolio projects. These records are updated by title so running db:seed
+# does not erase unrelated data or reset the services table.
+projects = [
   {
-    title: "Task Management System",
-    description: "A full-featured task management system that allows users to create, assign, track, and manage tasks efficiently. Built with role-based access, status tracking, and a clean, responsive interface.",
-    live_link: "https://task-assignment-7-qd1f.onrender.com",
-    github_url: "https://github.com/IammHardy/Task-Assignment",
-    screenshot_link: "taskflow.png"
-  },
-  {
-    title: "AI Legal Chatbot",
-    description: "An AI-powered legal chatbot designed to provide instant responses to legal-related questions. Built with natural language processing, a conversational UI, and backend logic for legal knowledge handling.",
-    live_link: "https://legal-ai-chatbot-w6q6.onrender.com",
-    github_url: "https://github.com/IammHardy/Legal-AI-Chatbot",
-    screenshot_link: "LegalAI.png"
+    title: "FAAN Administrative Workflow & Document Management System",
+    description: "An administrative workflow and document management system designed around FAAN-related processes. The project brings document storage and retrieval, meeting-minute preparation, memo processing, dispatch management and internal correspondence into a more structured workflow.",
+    tools_used: nil,
+    live_link: nil,
+    github_url: nil,
+    screenshot_link: nil
   },
   {
     title: "Multi-Vendor Restaurant Marketplace",
-    description: "A multi-vendor marketplace web application for restaurants, allowing vendors to manage menus and orders while customers browse, order, and checkout seamlessly. Includes admin controls, vendor dashboards, and payment integration.",
+    description: "A multi-vendor marketplace web application for restaurants, designed around vendor, product/menu and order workflows with administrative oversight. The application is still being prepared for public deployment.",
+    tools_used: nil,
     live_link: nil,
     github_url: "https://github.com/IammHardy/Multivendor-Marketplace-app-for-restaurants",
     screenshot_link: "marketplace.png"
+  },
+  {
+    title: "Task Management System",
+    description: "A task management application that supports task creation, assignment, status tracking and day-to-day task coordination through a responsive interface.",
+    tools_used: nil,
+    live_link: "https://task-assignment-7-qd1f.onrender.com",
+    github_url: "https://github.com/IammHardy/Task-Assignment",
+    screenshot_link: "taskflow.png"
   }
-])
+]
 
-# Demo Services
-Service.destroy_all
-Service.create!([
-  { title: "Website Redesign", description: "Modern, responsive redesigns for small businesses." },
-  { title: "Shopify Store Setup", description: "Complete Shopify store setup for online sales." },
-  { title: "Monthly Website Maintenance", description: "Updates, backups, and security management." }
-])
+projects.each do |attributes|
+  project = Project.find_or_initialize_by(title: attributes[:title])
+  project.update!(attributes)
+end
+
+# Remove the project the owner asked to take out of the public portfolio.
+Project.where(title: "AI Legal Chatbot").destroy_all

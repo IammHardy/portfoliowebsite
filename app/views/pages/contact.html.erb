@@ -1,103 +1,13 @@
-<section class="min-h-screen bg-gray-950 text-white py-20 md:py-24 px-6">
-  <div class="max-w-6xl mx-auto">
-    <div class="text-center mb-12 md:mb-14">
-      <p class="text-sm uppercase tracking-[0.2em] text-gray-400 mb-3">Contact</p>
-      <h1 class="text-4xl md:text-5xl font-bold">Let’s Build Something Great</h1>
-      <p class="text-gray-400 mt-4 max-w-2xl mx-auto leading-7">
-        Have a project in mind, need a Ruby on Rails developer, or want to discuss a collaboration?
-        Send me a message and I’ll get back to you.
-      </p>
-    </div>
-
-    <div class="grid md:grid-cols-2 gap-8 lg:gap-10 items-start">
-      <div class="bg-gray-900 border border-gray-800 rounded-xl p-6 md:p-8 shadow-sm">
-        <h2 class="text-2xl font-semibold mb-6">Send a Message</h2>
-
-        <% if flash[:notice] %>
-          <div class="mb-6 rounded-lg border border-green-700/60 bg-green-900/20 text-green-300 px-4 py-3">
-            <%= flash[:notice] %>
-          </div>
-        <% end %>
-
-        <% if flash[:alert] %>
-          <div class="mb-6 rounded-lg border border-red-700/60 bg-red-900/20 text-red-300 px-4 py-3">
-            <%= flash[:alert] %>
-          </div>
-        <% end %>
-
-        <%= form_with url: contact_submit_path, method: :post, local: true, class: "space-y-5" do |f| %>
-          <div>
-            <%= f.label :name, class: "block text-sm font-medium text-gray-300 mb-2" %>
-            <%= f.text_field :name,
-                class: "w-full rounded-lg bg-gray-950 border border-gray-700 text-white px-4 py-3 focus:outline-none focus:ring-2 focus:ring-white focus:border-white",
-                placeholder: "Your name" %>
-          </div>
-
-          <div>
-            <%= f.label :email, class: "block text-sm font-medium text-gray-300 mb-2" %>
-            <%= f.email_field :email,
-                class: "w-full rounded-lg bg-gray-950 border border-gray-700 text-white px-4 py-3 focus:outline-none focus:ring-2 focus:ring-white focus:border-white",
-                placeholder: "you@example.com" %>
-          </div>
-
-          <div>
-            <%= f.label :message, class: "block text-sm font-medium text-gray-300 mb-2" %>
-            <%= f.text_area :message,
-                rows: 6,
-                class: "w-full rounded-lg bg-gray-950 border border-gray-700 text-white px-4 py-3 focus:outline-none focus:ring-2 focus:ring-white focus:border-white",
-                placeholder: "Tell me about your project..." %>
-          </div>
-
-          <div class="pt-2">
-            <%= f.submit "Send Message",
-                class: "inline-flex items-center bg-white text-black px-6 py-3 rounded-lg font-semibold hover:opacity-90 transition cursor-pointer" %>
-          </div>
-        <% end %>
-      </div>
-
-      <div class="space-y-6">
-        <div class="bg-gray-900 border border-gray-800 rounded-xl p-6 md:p-8 shadow-sm">
-          <h2 class="text-2xl font-semibold mb-4">Get In Touch</h2>
-          <p class="text-gray-400 leading-7">
-            I’m open to freelance work, junior Ruby on Rails opportunities, and collaborations involving
-            internal tools, AI-powered applications, and business systems.
-          </p>
-        </div>
-
-        <div class="bg-gray-900 border border-gray-800 rounded-xl p-6 md:p-8 shadow-sm">
-          <h3 class="text-xl font-semibold mb-4">Contact Details</h3>
-          <div class="space-y-3 text-gray-300">
-            <p>
-              <span class="text-gray-400">Email:</span>
-              <a href="mailto:yusufabdulhadi567@email.com" class="hover:text-white transition">
-                yusufabdulhadi567@email.com
-              </a>
-            </p>
-            <p>
-              <span class="text-gray-400">GitHub:</span>
-              <a href="https://github.com/IammHardy" target="_blank" class="hover:text-white transition">
-                github.com/IammHardy
-              </a>
-            </p>
-            <p>
-              <span class="text-gray-400">LinkedIn:</span>
-              <a href="https://linkedin.com/in/yusuf-abdulhadi-13b799242" target="_blank" class="hover:text-white transition break-all">
-                linkedin.com/in/yusuf-abdulhadi-13b799242
-              </a>
-            </p>
-          </div>
-        </div>
-
-        <div class="bg-gray-900 border border-gray-800 rounded-xl p-6 md:p-8 shadow-sm">
-          <h3 class="text-xl font-semibold mb-4">What I Can Help With</h3>
-          <ul class="space-y-3 text-gray-400">
-            <li>• Ruby on Rails web applications</li>
-            <li>• AI-powered tools and workflows</li>
-            <li>• Admin dashboards and internal systems</li>
-            <li>• Marketplace and business platforms</li>
-          </ul>
-        </div>
-      </div>
-    </div>
+<section class="page-hero"><div class="section-shell"><p class="section-kicker">CONTACT</p><h1>Have a good problem<br><span>to solve?</span></h1><p class="page-lead">I'm open to discussing suitable roles, collaborations and projects. Send a message and I'll get back to you.</p></div></section>
+<section class="contact-section"><div class="section-shell contact-layout">
+  <div class="contact-intro"><p class="section-kicker">GET IN TOUCH</p><h2>Let's start a conversation<span>.</span></h2><p>Whether you're hiring, exploring a collaboration or have a project in mind, I'd be glad to hear from you.</p><div class="contact-detail"><span>Email</span><a href="mailto:Yusufabdulhadi567@gmail.com">Yusufabdulhadi567@gmail.com</a></div><div class="contact-detail"><span>GitHub</span><a href="https://github.com/IammHardy" target="_blank" rel="noopener noreferrer">github.com/IammHardy ↗</a></div><div class="contact-detail"><span>LinkedIn</span><a href="https://linkedin.com/in/yusuf-abdulhadi-13b799242" target="_blank" rel="noopener noreferrer">View LinkedIn profile ↗</a></div></div>
+  <div class="contact-form-card"><h3>Send a message</h3>
+    <% if flash[:notice] %><div class="form-alert success"><%= flash[:notice] %></div><% end %><% if flash[:alert] %><div class="form-alert error"><%= flash[:alert] %></div><% end %>
+    <%= form_with url: contact_submit_path, method: :post, local: true, class: "contact-form" do |f| %>
+      <div><%= f.label :name, "Your name" %><%= f.text_field :name, required: true, placeholder: "Name" %></div>
+      <div><%= f.label :email, "Email address" %><%= f.email_field :email, required: true, placeholder: "you@example.com" %></div>
+      <div><%= f.label :message, "How can I help?" %><%= f.text_area :message, rows: 5, required: true, placeholder: "Write your message..." %></div>
+      <%= f.submit "Send message ↗", class: "button button-primary form-submit" %>
+    <% end %>
   </div>
-</section>
+</div></section>

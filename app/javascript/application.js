@@ -1,25 +1,25 @@
-// Configure your import map in config/importmap.rb. Read more: https://github.com/rails/importmap-rails
 import "@hotwired/turbo-rails"
-// import "controllers"
 import "@fortawesome/fontawesome-free/js/all.js"
-import AOS from 'aos';
-import 'aos/dist/aos.css';
 
-document.addEventListener("DOMContentLoaded", () => {
-  const toggle = document.getElementById("mobile-menu-toggle");
-  const menu = document.getElementById("mobile-menu");
+function initialiseNavigation() {
+  const toggle = document.getElementById("mobile-menu-toggle")
+  const menu = document.getElementById("mobile-menu")
+  if (!toggle || !menu || toggle.dataset.bound === "true") return
 
+  toggle.dataset.bound = "true"
   toggle.addEventListener("click", () => {
-    menu.classList.toggle("hidden");
-    menu.classList.toggle("animate-slide-down");
-  });
-});
+    const isExpanded = toggle.getAttribute("aria-expanded") === "true"
+    toggle.setAttribute("aria-expanded", String(!isExpanded))
+    menu.classList.toggle("hidden", isExpanded)
+  })
 
+  menu.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", () => {
+      menu.classList.add("hidden")
+      toggle.setAttribute("aria-expanded", "false")
+    })
+  })
+}
 
-document.addEventListener('turbo:load', () => {
-  AOS.init({
-    once: true, // animate only once
-    duration: 800, // animation duration
-  });
-});
-
+document.addEventListener("turbo:load", initialiseNavigation)
+document.addEventListener("DOMContentLoaded", initialiseNavigation)

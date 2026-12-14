@@ -1,129 +1,80 @@
-<!-- HERO SECTION -->
-<section class="min-h-screen flex flex-col justify-center items-center text-center bg-gray-950 text-white px-6" data-aos="fade-up" data-aos-delay="100">
-  <h1 class="text-4xl md:text-6xl font-bold mb-6 leading-tight">
-    I Build Scalable Web Applications That Drive Business Growth
-  </h1>
+<section class="hero-section">
+  <div class="hero-glow hero-glow-one"></div>
+  <div class="hero-glow hero-glow-two"></div>
+  <div class="hero-content">
+    <div class="eyebrow"><span class="status-dot"></span> SOFTWARE DEVELOPER · SYSTEMS BUILDER</div>
+    <h1>I turn complex ideas into <span>useful digital products.</span></h1>
+    <p class="hero-copy">I'm Yusuf Abdulhadi, a developer focused on building web applications, workflow systems and data-driven solutions that make work simpler and businesses more effective.</p>
+    <div class="hero-actions">
+      <%= link_to projects_path, class: "button button-primary" do %>Explore my work <span>↗</span><% end %>
+      <%= link_to about_path, class: "button button-secondary" do %>More about me<% end %>
+    </div>
+    <div class="hero-meta">
+      <span><i class="meta-line"></i> Based in Abuja, Nigeria</span>
+      <span>Open to suitable opportunities</span>
+    </div>
+  </div>
+  <div class="hero-scroll">SCROLL TO EXPLORE <span>↓</span></div>
+</section>
 
-  <p class="text-lg md:text-xl text-gray-300 max-w-2xl mb-8">
-    Ruby on Rails Developer specializing in marketplaces, AI-powered tools, 
-    and high-performance business systems for startups and growing companies.
-  </p>
-
-  <div class="flex flex-wrap gap-4 justify-center">
-    <%= link_to "View My Projects", projects_path, class: "bg-white text-black px-6 py-3 rounded-lg font-semibold hover:scale-105 transition" %>
-    <%= link_to "Hire Me", contact_path, class: "border border-white px-6 py-3 rounded-lg hover:bg-white hover:text-black transition" %>
+<section class="intro-strip">
+  <div class="section-shell intro-grid">
+    <p class="section-kicker">WHAT I DO</p>
+    <p class="intro-statement">I bring together <strong>software development</strong>, <strong>systems thinking</strong> and <strong>operational understanding</strong> to create practical solutions.</p>
   </div>
 </section>
 
-
-<!-- SERVICES SECTION -->
-<section id="services" class="py-20 bg-gray-900 text-white px-6" data-aos="fade-up" data-aos-delay="200">
-  <div class="max-w-6xl mx-auto text-center mb-12">
-    <h2 class="text-3xl md:text-4xl font-bold">What I Build</h2>
-  </div>
-
-  <div class="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
-    <div class="bg-gray-800 p-6 rounded-xl">
-     <i class="fas fa-shopping-cart text-4xl mb-4 text-[#FACC15]"></i>
-      <h3 class="text-xl font-semibold mb-4">Marketplace Platforms</h3>
-      <p class="text-gray-400">
-        Multi-vendor systems with payments, dashboards, commissions, 
-        messaging, and full admin control.
-      </p>
+<section class="capabilities-section" id="capabilities">
+  <div class="section-shell">
+    <div class="section-heading">
+      <div><p class="section-kicker">CAPABILITIES</p><h2>Where I add value<span>.</span></h2></div>
+      <p class="section-subtitle">From the first idea to a working application, I enjoy solving problems with thoughtful technology.</p>
     </div>
-
-    <div class="bg-gray-800 p-6 rounded-xl">
-     <i class="fas fa-robot text-4xl mb-4 text-[#FACC15]"></i>
-      <h3 class="text-xl font-semibold mb-4">AI-Powered Applications</h3>
-      <p class="text-gray-400">
-        AI chatbots, automation tools, and intelligent systems 
-        built to improve customer experience and efficiency.
-      </p>
-    </div>
-
-    <div class="bg-gray-800 p-6 rounded-xl">
-    <i class="fas fa-chart-line text-4xl mb-4 text-[#FACC15]"></i>
-      <h3 class="text-xl font-semibold mb-4">Custom Business Systems</h3>
-      <p class="text-gray-400">
-        Task managers, dashboards, internal tools, and scalable 
-        web apps tailored to your operations.
-      </p>
+    <div class="capability-grid">
+      <article class="capability-card"><span class="capability-number">01</span><div class="capability-icon">⌘</div><h3>Web Application Development</h3><p>Building responsive web applications, structured backends and practical product experiences.</p><div class="tag-row"><span>Ruby on Rails</span><span>JavaScript</span><span>HTML/CSS</span></div></article>
+      <article class="capability-card"><span class="capability-number">02</span><div class="capability-icon">▦</div><h3>IT & Workflow Systems</h3><p>Creating tools that organise information, support daily operations and improve how teams work.</p><div class="tag-row"><span>System design</span><span>QA</span><span>Automation</span></div></article>
+      <article class="capability-card"><span class="capability-number">03</span><div class="capability-icon">⌁</div><h3>Data & Analysis</h3><p>Working with datasets, visualisations and analytical methods to turn information into insight.</p><div class="tag-row"><span>Python</span><span>Pandas</span><span>Data visualisation</span></div></article>
     </div>
   </div>
 </section>
 
-<!-- FEATURED PROJECTS -->
-<section id="projects" class="py-20 bg-gray-950 text-white px-6">
-  <div class="max-w-6xl mx-auto text-center mb-12">
-    <h2 class="text-3xl md:text-4xl font-bold">Featured Projects</h2>
-  </div>
-
-  <div class="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
-    <% @projects.limit(3).each do |project| %>
-      <div class="bg-gray-800 rounded-xl hover:scale-105 transition overflow-hidden shadow-lg" data-aos="zoom-in">
-        
-        <!-- Project Image -->
-
-        
-        <% if project.screenshot_link.present? %>
-          <%= image_tag project.screenshot_link, class: "w-full h-48 object-cover" %>
-        <% else %>
-          <div class="w-full h-48 bg-gray-700 flex items-center justify-center text-gray-400">
-            No Image
-          </div>
-        <% end %>
-
-        <!-- Project Info -->
-        <div class="p-6">
-          <h3 class="text-xl font-semibold mb-3"><%= project.title %></h3>
-          <p class="text-gray-400 mb-4"><%= truncate(project.description, length: 120) %></p>
-
-          <div class="flex gap-4">
-            <% if project.live_link.present? %>
-              <a href="<%= project.live_link %>" target="_blank" class="text-white underline hover:text-[#FACC15] transition">Live</a>
+<section class="projects-section" id="projects">
+  <div class="section-shell">
+    <div class="section-heading">
+      <div><p class="section-kicker">SELECTED WORK</p><h2>Projects with a purpose<span>.</span></h2></div>
+      <%= link_to "View all projects ↗", projects_path, class: "text-link" %>
+    </div>
+    <div class="home-project-grid">
+      <% @projects.each do |project| %>
+        <article class="project-card">
+          <%= link_to project_path(project), class: "project-image-link" do %>
+            <% if project.screenshot_link.present? %>
+              <%= image_tag project.screenshot_link, class: "project-image", alt: "#{project.title} project preview" %>
+            <% else %>
+              <div class="project-artwork <%= project.title.include?('FAAN') ? 'faan-artwork' : 'generic-artwork' %>">
+                <div class="art-window"><div class="art-window-bar"><i></i><i></i><i></i></div><div class="art-window-body"><span></span><span></span><span></span><b></b></div></div>
+                <span class="artwork-caption"><%= project.title.include?('FAAN') ? 'WORKFLOW & DOCUMENT MANAGEMENT' : 'DIGITAL PRODUCT' %></span>
+              </div>
             <% end %>
-
-            <% if project.github_url.present? %>
-              <a href="<%= project.github_url %>" target="_blank" class="text-gray-400 underline hover:text-[#FACC15] transition">Code</a>
-            <% end %>
+          <% end %>
+          <div class="project-card-body">
+            <div class="project-card-top"><span class="project-category"><%= project.title.include?('FAAN') ? 'OPERATIONS SYSTEM' : (project.title.include?('Marketplace') ? 'E-COMMERCE' : 'WEB APPLICATION') %></span><span class="project-arrow">↗</span></div>
+            <h3><%= link_to project.title, project_path(project) %></h3>
+            <p><%= truncate(project.description, length: 155) %></p>
+            <div class="project-card-footer">
+              <%= link_to "View case study", project_path(project), class: "text-link" %>
+              <% if project.live_link.present? %><span class="availability-label live-label">Live demo</span><% elsif project.title.include?("Marketplace") %><span class="availability-label">In development</span><% else %><span class="availability-label">Project overview</span><% end %>
+            </div>
           </div>
-        </div>
-
-      </div>
-    <% end %>
+        </article>
+      <% end %>
+    </div>
   </div>
 </section>
 
-
-
-
-<!-- WHY WORK WITH ME -->
-<section class="py-20 bg-gray-900 text-white px-6">
-  <div class="max-w-4xl mx-auto text-center">
-    <h2 class="text-3xl md:text-4xl font-bold mb-8">Why Work With Me?</h2>
-
-    <p class="text-gray-400 mb-4">
-      I don’t just build websites — I build systems that solve real business problems.
-    </p>
-
-    <p class="text-gray-400 mb-4">
-      Whether you're a Nigerian startup integrating Paystack 
-      or an international founder building the next SaaS platform, 
-      I focus on performance, scalability, and clean architecture.
-    </p>
-
-    <p class="text-gray-400">
-      Clear communication. Clean code. Reliable delivery.
-    </p>
+<section class="closing-section">
+  <div class="section-shell closing-inner">
+    <div><p class="section-kicker">HAVE A PROJECT OR OPPORTUNITY?</p><h2>Let's make something<br><span>work better.</span></h2></div>
+    <%= link_to contact_path, class: "button button-primary" do %>Get in touch <span>↗</span><% end %>
   </div>
-</section>
-
-
-<!-- FINAL CTA -->
-<section class="py-20 bg-black text-white text-center px-6">
-  <h2 class="text-3xl md:text-4xl font-bold mb-6">
-    Let’s Build Something Powerful
-  </h2>
-
-  <%= link_to "Start a Project", contact_path, class: "bg-white text-black px-8 py-4 rounded-lg font-semibold hover:scale-105 transition" %>
 </section>

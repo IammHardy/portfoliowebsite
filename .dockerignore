@@ -34,7 +34,8 @@
 /node_modules/
 /app/assets/builds/*
 !/app/assets/builds/.keep
-/public/assets
+/public/assets/*
+!/public/assets/faan-dashboard.webp
 
 # Ignore CI service files.
 /.github

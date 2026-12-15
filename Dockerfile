@@ -15,9 +15,14 @@ FROM docker.io/library/ruby:$RUBY_VERSION-slim AS base
 WORKDIR /rails
 
 # Install base packages
+# Install packages needed to build gems and JavaScript assets
+# Install base packages
 RUN apt-get update -qq && \
     apt-get install --no-install-recommends -y curl libjemalloc2 libvips postgresql-client && \
     rm -rf /var/lib/apt/lists /var/cache/apt/archives
+
+
+# Install Yarn
 
 # Set production environment
 ENV RAILS_ENV="production" \
@@ -29,9 +34,13 @@ ENV RAILS_ENV="production" \
 FROM base AS build
 
 # Install packages needed to build gems
+# Install packages needed to build gems and JavaScript assets
 RUN apt-get update -qq && \
-    apt-get install --no-install-recommends -y build-essential git libpq-dev libyaml-dev pkg-config && \
+    apt-get install --no-install-recommends -y build-essential git libpq-dev libyaml-dev pkg-config nodejs npm && \
     rm -rf /var/lib/apt/lists /var/cache/apt/archives
+
+# Install Yarn
+RUN npm install --global yarn@1.22.22
 
 # Install application gems
 COPY Gemfile Gemfile.lock ./

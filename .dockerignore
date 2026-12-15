@@ -36,7 +36,7 @@
 !/app/assets/builds/.keep
 /public/assets/*
 !/public/assets/faan-dashboard.webp
-
+!/public/assets/food-app.webp
 # Ignore CI service files.
 /.github
 
